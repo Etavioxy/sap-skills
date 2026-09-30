@@ -1,0 +1,9 @@
+# 本机专用，不进任何仓
+profiles/*.user.profile
+
+# 生成物：本地重跑即可，不进仓
+profiles.md
+
+# 生成器运行时产物
+__pycache__/
+*.pyc
