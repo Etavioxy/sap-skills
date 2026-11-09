@@ -43,6 +43,7 @@ npx skills remove sap-skills
 ## Skills
 
 - [start-a-project-outline](skills/start-a-project-outline/SKILL.md) — SAP 流程框架：判断项目当前阶段与下一步
+- [docs-review](skills/docs-review/SKILL.md) — 审查文档的结构、契约与表达问题
 - [structure-design](skills/structure-design/SKILL.md) — 多产物 / 多语言仓库的目录布局与 workspace 协调
 - [plan-analysis-matrix](skills/plan-analysis-matrix/SKILL.md) — 多方案梯度对比、核心痛点聚焦、推荐路径
 - [report-from-websearch](skills/report-from-websearch/SKILL.md) — 把调研素材沉淀为证据分级的 markdown 报告
