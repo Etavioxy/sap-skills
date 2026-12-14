@@ -2,6 +2,8 @@
 
 case-runner 是验证产物的一种形式：`cases.*` 与 `runner.*` 两个代码文件，可运行、可复跑。形式的清单与核对清单的要求归 [experiments-stage.md](./experiments-stage.md)；README 的「验证产物表」怎么写归 [experiment-readme-format.md](./experiment-readme-format.md)。
 
+两个文件名里的 `.*` 指本实验语言对应的扩展名，如 `cases.ts`、`runner.py`。
+
 ## cases.* — case 验收框架（代码文件）
 
 - 根据用户的需要（命题），编写 case。

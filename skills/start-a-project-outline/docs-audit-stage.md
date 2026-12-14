@@ -35,7 +35,6 @@ agent 输出：分偏离和存疑两节，每条结论一点，分点给出，�
 | `concepts.md` | `concepts-format.md` |
 | `spec.md` | `spec-format.md` |
 | `docs/*.md` | `docs-format.md` |
-| `docs/concrete-insight.md` | `concrete-insight-format.md` |
 
 核对规范中可判的要求：章节结构、原则段、引用格式、命名、长度限制、禁止项。
 

@@ -21,7 +21,7 @@ trait append-only, entry-append-only, exclusive-commit, commit-now, end-of-phase
 资源 Resources = { repos[], credentials[], environment[] }
                 # credentials = 凭据来源；environment = 环境前提与受限操作
 评审轴 ReviewAxis = { name, description, sourceInstruction, fixedSources, brief, websearch, phases }
-                  # sourceInstruction = 该轴的源怎么找
+                  # sourceInstruction = 该轴的源怎么找；按它现场找到的是动态源
                   # fixedSources      = 恒在的源
                   # brief             = 投递给该轴子代理的任务书
                   # phases            = 生效阶段
@@ -30,6 +30,7 @@ trait append-only, entry-append-only, exclusive-commit, commit-now, end-of-phase
                   | { kind: "skill",    name: string }
                   | { kind: "issue",    ref: string }
                   | { kind: "baseline", text: string }
+                  | { kind: "cite",     url: string, fromDoc: string }
 授权项 Authorization = { action, target, bounds, category }
                       # category: credential | confirm-required | forbidden-override | process-control | environment-restricted
 意见 Finding = { axisName, kind: hard|judgement|defect|ambiguity|coverage, detail }
@@ -71,7 +72,7 @@ standardsAxis = {
 specAxis = {
     name: "spec",
     description: "whether the code faithfully implements the requirement",
-    sourceInstruction: "issue references in commit messages; a path the user passed; a spec under docs/; skip the axis if none is found",
+    sourceInstruction: "issue references in commit messages; a path the user passed; a spec under docs/; whatever those sources cite; skip the axis if none is found",
     fixedSources: [],
     brief: ...,
     websearch: false,
@@ -310,7 +311,6 @@ timeout 推荐值回写剧本。
 | `frictions` 的 `exclusive-commit` | [[friction-lifecycle]] | 立即单独提交 |
 | trait `append-only` | [[skill-authoring]] | drafts 仅 append 修改 |
 | `AskUserQuestion` 禁令 | [[skill-authoring]] 与 harness | 两侧都禁；扩充为 skill + harness |
-| `Scenario` / e2e 阶段 | [[start-a-project-outline]] | 阶段模型，格式在 scenario-format |
 | `docs-review(docsDiff())` | [[docs-review]] | 调用签名自造，非该 skill 原有 |
 | 每轮 review 后的主动 docs 修改 | [[skill-authoring]] | 每次修改后审查结论一致性 |
 | `invoke handoff` 无参数 | [[handoff]] | `argument-hint` 面向用户，auto 下无人填 |

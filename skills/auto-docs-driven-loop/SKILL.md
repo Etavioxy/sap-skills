@@ -6,7 +6,9 @@ disable-model-invocation: true
 
 # auto-docs-driven-loop
 
-实现推进规格。`auto` 指流程获授权后的阶段循环自主推进，**不含** agent 自行启动：仅由用户显式命名或给出无歧义指令触发，不得自行调用、不得由「仓里有 plan」推断启动、不得递归重入；缺授权则冻结 goal 并落 plan 后报告。授权覆盖本次 goal 循环内的续跑，不覆盖下次启动；goal 上限与「大阶段」划分落 plan（切分判据见「阶段切分」）。
+实现推进规格。`auto` 指流程获授权后的阶段循环自主推进，由用户明确要求触发，不得由「仓里有 plan」推断自主启动、不得递归重入；缺授权则冻结 goal 并落 plan 后报告。
+
+如果存在没有进文档的设计决定，先落，docs 优先。
 
 **objective 按模板写，缺项即未授权启动。**
 
@@ -30,12 +32,23 @@ plan 是唯一进度真源。执行期间随决策即时更新，每阶段完成
 
 **一份完整的 plan 必须包含以下所有栏位：**
 
-- Plan 级需有 `resources`、授权区、`decisions`、`reviewAxes`、`e2eRounds`；`e2eRounds` 内每个剧本需写明文件路径。
+- Plan 级需有 `resources`、授权区、`decisions`、`reviewAxes`、`e2eRounds`。
   - 入口的阶段小节需有落点、`seams`、实现要点、验收判据、`consistency`、`status`，以及 `-commits.md` 与 `-findings.md` 的引用。
 - `consistency` 属阶段级，但写在入口的阶段小节里，不进 `-findings.md`：分 `gaps` 与 `fixes` 两栏，`gaps` 记仍未闭合的文档缺口并指向 `decisions`，`fixes` 记过程中改过哪些文件约束。两者不是互补划分——`gaps` 空只说明文件与代码一致，不代表没改过文件。
-- 每条 `reviewAxes` 写全 `brief`、`sourceInstruction` 与 `fixedSources`，字段内容用英语：`brief` 与 `sourceInstruction` 按 [[code-review]] 的对应定义写，不在此复述；`fixedSources` 是建 plan 时已能确定的源，从「review 派发」列的那几份里挑，不留给运行时发现。
+- 每条 `reviewAxes` 写全 `brief`、`sourceInstruction`、`fixedSources` 与 `websearch`，字段内容用英语：`brief` 与 `sourceInstruction` 按 [[code-review]] 的对应定义写。
+- `fixedSources` 是建 plan 时已能确定的源，不留给运行时再去找；它的 kind 按要核对的东西在哪决定：
+  - `document`：仓内那份声明该契约的文档，按阶段改动面挑。
+  - `skill`：包含与项目独立的规则或领域知识，选与轴相关的 skill，取它的名字。
+  - `issue`：`issues.md` 的条目，可能包含背景上下文，取引用编号。
+  - `baseline`：已成文的规则，整段直接作为源。
+  - `cite`：要对齐的文档和代码在网上，且仓内某份文档已经引到它，取引用链接并附上来源文档名。
+- 要用仓外文档或代码作源时，先按 [[start-a-project-outline]] `docs-format.md` 在仓内某份文档里引到那条链接，再写 `cite` 指过去；没有这份引用就不成 `cite`。
+- `websearch` 是联网搜索开关：依据要实时取得、或所给源里没有的，为 `true`；与有无 `cite` 无关。
 - 空栏必须保留并留白（表示待补或本无内容），不得省略；`-commits.md` 与 `-findings.md` 在阶段开始时就创建，只含标题、不预排内容，执行期由对应记录回填。
+- `e2eRounds` 每个剧本写明相对 plan 的文件路径。
 - 禁止新增上述之外的段落。
+
+**plan 正文中的路径**：1. plan 下的文件，例如 scenario，用相对 plan 的路径。2. 项目本身或项目里的路径，从项目名起，形如 `<项目名>/<仓内路径>` 或 `<仓内路径>` 皆可；不用绝对路径，不以 `/` 开头；collateral 的 plan 不用相对路径指向项目，不用 `../`。3. 其余路径用脱敏后的相对或绝对路径。objective 中的路径不受本条约束。
 
 **resources 与授权区先答清再落。** 要用的外部凭据来源、现有与否、使用时的消耗性质；会撞上的 harness 或仓内禁令，撞上时申请放行还是改做法；自行启动的进程如何停止、以什么粒度；只在当前环境成立且不可逆的操作。无法确定的项不自行假定，plan 落完后向用户逐条请求，取得答复再补写。
 
@@ -62,7 +75,7 @@ e2e 轮次：本轮全部 `scenarioRuns` 无未通过项即通过；否则开下
 ## 阶段切分
 
 goal 轮次上限 = Σ(每阶段生效轴数) × 2 + e2e 剧本数 × 3；每阶段生效轴数 = plan 登记的轴里该阶段生效的那些。轴的两轮是首轮派发与修完后的重派复核；剧本的三轮是本轮跑通、缺陷修复后的重跑与兜底。
-阶段边界是 goal 的检查点，不强制一轮只做一个阶段；可连续执行多个阶段，全部完成后即停 goal。
+阶段边界是 goal 的检查点，不强制一轮只做一个阶段；可连续执行多个阶段，全部完成后，须在手头工作完成并写完 handoff 后才可停下 goal，其他情况禁止停下。
 
 阶段按**改动面**切：一个阶段闭住一处实现面——同一批文件、同一个契约、同一个可观测行为。review 与 e2e 都是按面派发的，一个面被拆成两个阶段，等于同一份评审做两遍、两轮 goal 花在一个面上。
 
@@ -90,7 +103,7 @@ goal 轮次上限 = Σ(每阶段生效轴数) × 2 + e2e 剧本数 × 3；每阶
 
 ## review 派发
 
-`fixedSources` 的候选是仓内的这几份文档，按本阶段改动面挑：
+源（包括固定源和动态源）的 `document` 候选常是以下几份文档，按本阶段改动面挑：
 
 - `concepts.md`
 - `spec.md`
@@ -120,13 +133,15 @@ plans/
 ├── <主题>.md                        入口：resources · 授权 · decisions · reviewAxes · e2eRounds · 阶段小节
 ├── <主题>.coverage.yaml             覆盖核对的文档清单
 ├── <主题>-phases/
-│   ├── DD-<阶段 slug>-commits.md    commits · fixedPoint
-│   └── DD-<阶段 slug>-findings.md   每轮每轴的评审结论
+│   ├── <DD-phase-slug>-commits.md    commits · fixedPoint
+│   └── <DD-phase-slug>-findings.md   每轮每轴的评审结论
 └── <主题>-scenarios/
-    └── DD-<kebab-case>.md           剧本
+    └── <DD-kebab-case>.md           剧本
 ```
 
-入口是索引，正文按阶段与剧本分文件落同级目录，入口逐项指到它们。主题写性质、动作与对象，不指代 docs 和 impl，不写「同步」「追平」「收敛」这类无区分性的名词。阶段两份记录的格式见 [阶段 commits 格式](./docs/phase-commits-format.md) 与 [阶段 findings 格式](./docs/phase-findings-format.md)，剧本的格式见 [[start-a-project-outline]] 的 `scenario-format.md`。
+树里的 `DD` 为两位数字序号，`<phase-slug>` 与 `<kebab-case>` 均为连字符小写写法。
+
+入口是索引，正文按阶段与剧本分文件落同级目录，入口逐项指到它们。主题写性质、动作与对象，不指代 docs 和 impl，不写「同步」「追平」「收敛」这类无区分性的名词。阶段两份记录的格式见 [阶段 commits 格式](./docs/phase-commits-format.md) 与 [阶段 findings 格式](./docs/phase-findings-format.md)，剧本的格式见 [剧本格式](./docs/scenario-format.md)。
 
 ## trait 与钩子
 
@@ -148,9 +163,15 @@ e2e = 任何非单元测试且需启动整个程序的过程；单元测试不�
 
 e2e 在 review 全面完成（每轴无 hard）之后才开始；e2e 里发现缺陷时，处置见下节「缺陷处置」。
 
-e2e 只为「必须启动整个程序才观测得到」的判据立剧本；同类判据复用同一剧本，不逐阶段新开。
+e2e 只为「必须启动整个程序才观测得到」的处境立剧本；同一处境复用同一剧本，不逐阶段新开。
 
 e2e 写**剧本**（`Scenario`），不写脚本：脚本跑命令序列，剧本跑「用户会怎么用」。剧本写完先 review。
+
+处境取人所在的那一段：平时从进到出做完一件事，以及他撞上异常时的那一段。两者都写成人会怎么走，不写成触发条件加结果。
+
+- Bads
+  - 按状态分支逐条填成步骤——剧本只验一个单点，形态是单元测试。
+  - 拿契约取值表反推剧本清单——条目是系统自己的分块，人的路径横穿它。
 
 剧本由主 agent 自己跑，不派 subagent 代跑。
 
@@ -189,7 +210,7 @@ timeout 推荐值回写剧本文件的对应步骤里。
 | 情景 | 规则 | 依据 |
 |---|---|---|
 | AskUserQuestion | 不调用 AskUserQuestion harness tool | 刻意无人值守 |
-| 需用户选择方案 | elegant code 判断取最优，产出 report，派 subagent review，落盘 spec / docs（不引用 report） | 无人应答时由 agent 代裁，故须独立上下文复核 |
+| 需用户选择方案 | [[elegant-code-analysis]] 判断取最优，产出 report，派 subagent review，落盘 spec / docs（不引用 report） | 无人应答时由 agent 代裁，故须独立上下文复核 |
 
 ## 规格与对账
 

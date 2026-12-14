@@ -1,10 +1,10 @@
 # 阶段 findings 格式
 
-一阶段一文件：`plans/<主题>-phases/DD-<阶段 slug>-findings.md`。阶段开始时创建，只含标题；评审期由各轴回填。
+一阶段一文件：`plans/<主题>-phases/<DD-phase-slug>-findings.md`。阶段开始时创建，只含标题；评审期由各轴回填。
 
 ## 位置与命名
 
-目录跟主题同名 + `-phases`，`DD` 两位序号，文件名用 kebab-case 描述这一阶段。与同阶段的 `-commits.md` 共用同一个 `DD-<阶段 slug>`。
+目录跟主题同名 + `-phases`（`DD` 为两位数字序号，`phase-slug` 为阶段名的连字符小写写法）。与同阶段的 `-commits.md` 共用同一个 `<DD-phase-slug>`。
 
 ## 结构
 
