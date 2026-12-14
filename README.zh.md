@@ -52,6 +52,8 @@ npx skills remove sap-skills
 - [name-full-semantics](skills/name-full-semantics/SKILL.md) — 符号命名写全归属与位置：这是哪个任务的哪一环
 - [resource-declare](skills/resource-declare/SKILL.md) — 声明一个实验/需求/计划占用的资源：按层登记分支与路径，不写状态
 - [auto-docs-driven-loop](skills/auto-docs-driven-loop/SKILL.md) — 以 plan 为唯一进度真源的实现推进循环：TDD 原子提交、review 收到无硬违反、多次 e2e
+- [insights-journey](skills/insights-journey/SKILL.md) — 把数据链路的实际过程写成一组文档：具体取值、真实格式与落点位置
+- [lisp-product-model](skills/lisp-product-model/SKILL.md) — 用 Lisp 维护产品模型，作为产品行为设计与前端实现之间的中间层
 
 ## License
 

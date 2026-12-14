@@ -52,6 +52,8 @@ Clone this repo, then use the script to install and manage all skills (Claude ex
 - [name-full-semantics](skills/name-full-semantics/SKILL.md) — symbol names state which task and which step they belong to
 - [resource-declare](skills/resource-declare/SKILL.md) — declare the resources an experiment, requirement, or plan occupies: branches and paths per layer, no state
 - [auto-docs-driven-loop](skills/auto-docs-driven-loop/SKILL.md) — implementation loop with plan as the single source of progress: TDD atomic commits, review until no hard findings, repeated e2e
+- [insights-journey](skills/insights-journey/SKILL.md) — write a data path into a document set: real values, real formats, and where each hop lands
+- [lisp-product-model](skills/lisp-product-model/SKILL.md) — maintain a Lisp model of UI, state, behavior, and intent as a middle layer between product design and front-end implementation
 
 ## License
 
